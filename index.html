@@ -78,12 +78,39 @@ body.touch{--pad:104px}
 body.touch #pad{display:flex}
 #rot{display:none;font-size:11px;color:var(--lav);padding:8px 16px;text-align:center}
 @media (orientation:portrait){body.touch #rot{display:block}}
-@media (prefers-reduced-motion:reduce){#dnext{animation:none}}
+#guess,#after,#accept{background:linear-gradient(var(--lav),#E6D6F7);color:var(--plum)}
+#guess .mid,#accept .mid{color:var(--plum)}
+.gq{font-size:4.2cqh;line-height:1.5;max-width:110cqh;margin:0}
+#gopts{display:flex;gap:2.4cqw;flex-wrap:wrap;justify-content:center}
+#gmsg{min-height:4cqh;font-size:3cqh;color:var(--r);margin:0}
+.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-1.4cqh)}40%{transform:translateX(1.4cqh)}60%{transform:translateX(-1cqh)}80%{transform:translateX(1cqh)}}
+#after .big{font-size:10cqh}
+#cvskip{background:var(--plum)}
+.pdf{width:min(92cqw,120cqh);background:var(--c);color:var(--plum);border:.6cqh solid #000;box-shadow:1cqh 1cqh 0 var(--lavd);text-align:left;position:relative}
+.pdf .bar{background:var(--lavd);color:var(--c);font-size:2.4cqh;padding:1.2cqh 1.6cqh;display:flex;justify-content:space-between}
+.pdf .body{padding:2.4cqh 2.6cqh;display:grid;gap:1.4cqh}
+.pdf .ln{height:1.8cqh;background:#d9cfe6}
+.pdf .st{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%) rotate(-12deg);font-size:7cqh;color:var(--r);border:.8cqh solid var(--r);padding:1cqh 2cqh;background:rgba(255,248,231,.85)}
+#accept .big{font-size:13cqh}
+#ayes{display:flex;gap:4cqw}
+#ayes button{font-size:4.4cqh;padding:2.2cqh 5cqh}
+#agood{display:none;font-size:3.6cqh;line-height:1.6;margin:0}
+.cf{position:absolute;top:-4cqh;width:1.6cqh;height:2.4cqh;z-index:9;pointer-events:none;animation:cf linear forwards}
+@keyframes cf{to{transform:translateY(115cqh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){#dnext{animation:none}.cf{display:none}}
 </style></head><body>
 <div id="wrap">
   <canvas id="cv" width="480" height="270"></canvas>
   <button id="mute" aria-label="Sound on or off">SOUND ON</button>
-  <div class="ov on" id="title">
+  <div class="ov on" id="guess"><p class="mid">QUICK QUESTION FIRST…</p><p class="gq">HOW LONG DO YOU THINK<br>THE VIDEO TOOK ME?</p>
+    <div id="gopts"><button data-a="0">3 HOURS</button><button data-a="1">FULL 5 DAYS</button><button data-a="2">1 DAY</button></div><p id="gmsg" aria-live="polite"></p></div>
+  <div class="ov" id="after"><p class="mid" style="color:var(--plum)">✓ CORRECT. FULL 5 DAYS.</p><h2 class="big">AFTER ALL THIS…<br>IMAGINE NOT<br>ACCEPTING ME 👀</h2><button id="bAfter">CONTINUE ▶</button></div>
+  <div class="ov" id="cvskip"><div class="pdf"><div class="bar"><span>TOQA_CV.PDF</span><span>— ▢ ✕</span></div><div class="body"><div class="ln" style="width:55%"></div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln"></div><div class="ln" style="width:65%"></div><div class="ln" style="width:90%"></div></div><div class="st">SKIPPED</div></div>
+    <p class="mid">REMEMBER MY CV? YOU SKIPPED IT IN THE VIDEO.</p><p class="mid" style="color:var(--y)">NOW YOU HAVE TO PLAY IT.</p><button id="bCv">PLAY THE CV ▶</button></div>
+  <div class="ov" id="accept"><p class="mid">ONE LAST QUESTION…</p><h2 class="big">SO… ACCEPT TOQA?</h2><div id="ayes"><button class="yes">YES</button><button class="yes">YES</button></div>
+    <p id="agood">GOOD CHOICE. 🇺🇸<br>SEE YOU IN THE STATES!</p></div>
+  <div class="ov" id="title">
     <div class="tgrid"><img src="img/avg_wave.png" alt="Toqa's pixel avatar waving">
       <div style="display:flex;flex-direction:column;gap:2.4cqh;align-items:center"><h1 class="big">TOQA:<br>THE GAME</h1>
         <p class="mid">STORY MODE</p>
@@ -254,7 +281,7 @@ function ground(th,cx){const top={home:'#8fd18f',city:'#9A78C9',world:'#8fd18f',
     else if(v===2){rect(x,y,TS,6,C.plum);rect(x+1,y+1,TS-2,4,top);}}}
 
 /* ---------- level state ---------- */
-let L=null,lvlIdx=0,map=null,P=null,ents=[],its=[],talks=[],cam=0,tick=0,got={},state='title',keys={},touch={},msg=null,doubleJump=false,goalObj=null;
+let L=null,lvlIdx=0,map=null,P=null,ents=[],its=[],talks=[],cam=0,tick=0,got={},state='intro',keys={},touch={},msg=null,doubleJump=false,goalObj=null;
 function grid(tx,ty){if(!map||tx<0||tx>=L.len||ty<0||ty>=17)return tx<0?1:0;return map[ty*L.len+tx];}
 function load(i){lvlIdx=i;L=LV[i];map=new Uint8Array(L.len*17);
   for(let tx=0;tx<L.len;tx++)for(let ty=GY;ty<17;ty++)map[ty*L.len+tx]=1;
@@ -317,6 +344,19 @@ function passed(){state='passed';ovState='passed';save.done[lvlIdx]=1;save.open=
   $('mem').innerHTML=L.mem.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('');$('bCont').focus();}
 $('bCont').onclick=()=>{ovState=null;if(lvlIdx===4)bonus();else goMap();};
 $('bStart').onclick=()=>{beep(523,.1);goMap();};
+/* ---------- intro: the 5 days question, the skipped CV, YES/YES ending ---------- */
+const WRONG=['3 HOURS?? I WISH 😭 TRY AGAIN','1 DAY? CLOSE… BUT NO. TRY AGAIN'];
+document.querySelectorAll('#gopts button').forEach(b=>b.onclick=()=>{const a=+b.dataset.a;
+  if(a===1){SFX.win();confetti();setTimeout(()=>show('after'),700);return;}
+  SFX.hurt();$('gmsg').textContent=WRONG[a===0?0:1];b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');});
+$('bAfter').onclick=()=>{beep(523,.1);show('cvskip');};
+$('bCv').onclick=()=>{beep(523,.1);state='title';show('title');};
+document.querySelectorAll('#accept .yes').forEach(b=>b.onclick=()=>{SFX.win();confetti();$('ayes').style.display='none';$('agood').style.display='block';
+  setTimeout(()=>{state='end';show('end');},2600);});
+function confetti(){const w=$('wrap'),cols=[C.y,C.lav,C.r,C.c,C.g];for(let i=0;i<70;i++){const s=document.createElement('i');s.className='cf';
+  s.style.left=Math.random()*100+'%';s.style.background=cols[i%cols.length];s.style.animationDuration=(1.4+Math.random()*1.4)+'s';s.style.animationDelay=Math.random()*.4+'s';
+  w.appendChild(s);setTimeout(()=>s.remove(),3400);}}
+
 $('bTitle').onclick=()=>{state='title';show('title');};
 const prof=()=>{state='prof';show('prof');
   $('stats').innerHTML=[['CURIOSITY',10],['KINDNESS',9],['CHAOS',7],['PORSCHE',1]].map(([n,v])=>`<div class="stat"><span>${n}</span><i><b style="width:${v*10}%"></b></i></div>`).join('')+`<div class="stat"><span>XP</span><span>${save.xp}</span></div>`;
@@ -337,7 +377,7 @@ function drawBonus(){rect(0,0,W,H,'#3a3a2a');const g=X.createRadialGradient(240,
   if(bt===150){SFX.talk();}if(bt===176)beep(520,.25,'square',.06,1.5);
   if(bt>175){$('bonusTxt').style.display='block';}
   if(bt>178&&bt<186){rect(0,0,W,H,'rgba(255,255,255,.8)');if(bt===179)beep(1800,.15,'square',.05,.3);}
-  if(bt>300){$('bonusTxt').style.display='none';save.done[5]=1;save.open=Math.max(save.open,6);persist();state='end';show('end');SFX.win();}
+  if(bt>300){$('bonusTxt').style.display='none';save.done[5]=1;save.open=Math.max(save.open,6);persist();state='accept';show('accept');}
 }
 
 /* ---------- update ---------- */
