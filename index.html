@@ -98,7 +98,30 @@ body.touch #pad{display:flex}
 #agood{display:none;font-size:3.6cqh;line-height:1.6;margin:0}
 .cf{position:absolute;top:-4cqh;width:1.6cqh;height:2.4cqh;z-index:9;pointer-events:none;animation:cf linear forwards}
 @keyframes cf{to{transform:translateY(115cqh) rotate(720deg)}}
-@media (prefers-reduced-motion:reduce){#dnext{animation:none}.cf{display:none}}
+
+#cvx{background:var(--plum);justify-content:flex-start;align-items:stretch;gap:1.6cqh;padding:2.6cqh 3cqw}
+#cvx .top{display:flex;justify-content:space-between;align-items:center;gap:2cqw}
+#cvx .top .big{font-size:7cqh}
+#cvxSub{font-size:2cqh;color:var(--lav);text-align:left;margin:0;line-height:1.6}
+#cvxBar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1.4cqw;align-items:center;font-size:2cqh;color:var(--y)}
+#cvxBar i{display:block;height:2.2cqh;background:#3b3366;border:.3cqh solid #000}#cvxBar i b{display:block;height:100%;width:0;background:var(--y);transition:width .3s}
+#cvxTabs{display:flex;gap:1cqw;flex-wrap:wrap}
+#cvxTabs button{font-size:2cqh;padding:1.2cqh 1.6cqh;min-height:0;background:#2E2750;color:var(--c);border-color:var(--lavd);box-shadow:none}
+#cvxTabs button[aria-selected=true]{background:var(--y);color:var(--plum);border-color:var(--y)}
+#cvxGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:max-content;gap:1.6cqh 1.4cqw;overflow-y:auto;padding:.6cqh .4cqw 9cqh;flex:1 1 0;min-height:0;align-content:start}
+.cvc{cursor:pointer;height:auto;overflow:visible;background:#2E2750;border:.5cqh solid var(--lavd);color:var(--c);box-shadow:none;text-align:left;font-size:1.9cqh;line-height:1.6;padding:1.6cqh 1.2cqw;display:flex;flex-direction:column;gap:.8cqh;min-height:15cqh}
+.cvc .rr{font-size:1.5cqh;letter-spacing:.1em}
+.cvc b{color:var(--y);font-size:2.2cqh;font-weight:normal;line-height:1.4}
+.cvc .lock{font-size:5cqh;text-align:center;opacity:.5;margin:auto}
+.cvc p{margin:0}.cvc .fun{color:var(--lav)}.cvc .dt{color:#bfb3d6;font-size:1.7cqh}
+.cvc a{color:var(--y);font-size:1.7cqh}
+.cvc.L{border-color:var(--g)}.cvc.L .rr{color:var(--g)}.cvc.E{border-color:var(--r)}.cvc.E .rr{color:var(--r)}.cvc.R .rr{color:var(--lav)}
+.cvc.open{background:#332a5c}.cvc.open.L{box-shadow:0 0 0 .4cqh var(--g) inset}
+.cvc:hover,.cvc:focus-visible{background:#3a3166;color:var(--c);outline:.4cqh solid var(--y);outline-offset:0}
+.cvc.pop{animation:pp .35s}@keyframes pp{40%{transform:scale(1.06)}}
+.lang{display:grid;grid-template-columns:18cqh minmax(0,1fr);gap:1cqw;align-items:center;margin:.4cqh 0}.lang i{display:block;height:1.8cqh;background:#3b3366;border:.3cqh solid #000}.lang i b{display:block;height:100%;background:var(--y)}
+#cvxDone{display:none;font-size:2.4cqh;color:var(--y);margin:0}
+@media (prefers-reduced-motion:reduce){#dnext{animation:none}.cf{display:none}.cvc.pop{animation:none}}
 </style></head><body>
 <div id="wrap">
   <canvas id="cv" width="480" height="270"></canvas>
@@ -107,21 +130,29 @@ body.touch #pad{display:flex}
     <div id="gopts"><button data-a="0">3 HOURS</button><button data-a="1">FULL 5 DAYS</button><button data-a="2">1 DAY</button></div><p id="gmsg" aria-live="polite"></p></div>
   <div class="ov" id="after"><p class="mid" style="color:var(--plum)">✓ CORRECT. FULL 5 DAYS. FOR ONE VIDEO.</p><h2 class="big">SO… YOU KINDA<br>HAVE TO<br>ACCEPT ME NOW 😏</h2><p class="sm" style="color:var(--plum)">(NO PRESSURE. JUST 5 DAYS OF MY LIFE.)</p><button id="bAfter">CONTINUE ▶</button></div>
   <div class="ov" id="cvskip"><div class="pdf"><div class="bar"><span>TOQA_CV.PDF</span><span>— ▢ ✕</span></div><div class="body"><div class="ln" style="width:55%"></div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln"></div><div class="ln" style="width:65%"></div><div class="ln" style="width:90%"></div></div><div class="st">SKIPPED</div></div>
-    <p class="mid">REMEMBER MY CV? YOU SKIPPED IT IN THE VIDEO.</p><p class="mid" style="color:var(--y)">NOW YOU HAVE TO PLAY IT.</p><button id="bCv">PLAY THE CV ▶</button></div>
+    <p class="mid">REMEMBER MY CV? YOU SKIPPED IT IN THE VIDEO.</p><p class="mid" style="color:var(--y)">NOW YOU HAVE TO PLAY IT.</p><div class="row"><button id="bCv">PLAY THE GAME ▶</button><button class="ghost" id="bCvx0">OPEN THE CV (FUN MODE)</button></div></div>
   <div class="ov" id="accept"><p class="mid">ONE LAST QUESTION…</p><h2 class="big">SO… ACCEPT TOQA?</h2><div id="ayes"><button class="yes">YES</button><button class="yes">YES</button></div>
     <p id="agood">GOOD CHOICE. 🇺🇸<br>SEE YOU IN THE STATES!</p></div>
   <div class="ov" id="title">
     <div class="tgrid"><img src="img/avg_wave.png" alt="Toqa's pixel avatar waving">
       <div style="display:flex;flex-direction:column;gap:2.4cqh;align-items:center"><h1 class="big">TOQA:<br>THE GAME</h1>
         <p class="mid">STORY MODE</p>
-        <div class="row"><button id="bStart">PRESS START</button><button class="ghost" id="bProf1" style="color:var(--plum);border-color:var(--plum)">PROFILE</button></div>
+        <div class="row"><button id="bStart">PRESS START</button><button class="ghost" id="bProf1" style="color:var(--plum);border-color:var(--plum)">PROFILE</button><button class="ghost" id="bCvx1" style="color:var(--plum);border-color:var(--plum)">OPEN MY CV</button></div>
         <p class="sm" style="color:var(--plum)" id="hint">Arrows or A/D to run · Space to jump · E to talk</p></div></div>
   </div>
-  <div class="ov" id="map"><h2 class="big" style="font-size:9cqh">LEVEL MAP</h2><div id="nodes"></div><div class="row"><button class="ghost" id="bProf2">PLAYER PROFILE</button><button class="ghost" id="bTitle">TITLE</button></div></div>
+  <div class="ov" id="map"><h2 class="big" style="font-size:9cqh">LEVEL MAP</h2><div id="nodes"></div><div class="row"><button class="ghost" id="bProf2">PLAYER PROFILE</button><button class="ghost" id="bCvx2">OPEN MY CV</button><button class="ghost" id="bTitle">TITLE</button></div></div>
   <div class="ov" id="card"><p class="sm" id="cardN">CHAPTER 1</p><h2 class="big" id="cardT">TINY TOQA</h2><p class="mid" id="cardG"></p></div>
   <div class="ov" id="cls"><h2 class="big" style="font-size:9cqh">CHOOSE YOUR HOBBY</h2><div id="cards"></div><p class="sm" id="clsMsg">Pick one…</p><button id="bAll" style="display:none">SELECT ALL</button></div>
   <div class="ov" id="passed"><h2 class="big">MISSION PASSED</h2><p class="mid" id="pStats"></p><div id="mem"></div><p class="sm" style="color:var(--y)">MEMORIES UNLOCKED</p><button id="bCont">CONTINUE</button></div>
-  <div class="ov" id="end"><h2 class="big">THANKS FOR PLAYING</h2><p class="mid">PROGRESS SAVED ✓ · NEXT LEVEL: USA</p><img src="img/avg_cheer.png" alt="Toqa's avatar cheering" style="height:34cqh;image-rendering:auto"><div class="row"><button id="bProf3">PLAYER PROFILE</button><button class="ghost" id="bMap3" style="color:var(--plum);border-color:var(--plum)">LEVEL MAP</button></div></div>
+  <div class="ov" id="end"><h2 class="big">THANKS FOR PLAYING</h2><p class="mid">PROGRESS SAVED ✓ · NEXT LEVEL: USA</p><img src="img/avg_cheer.png" alt="Toqa's avatar cheering" style="height:34cqh;image-rendering:auto"><div class="row"><button id="bProf3">PLAYER PROFILE</button><button class="ghost" id="bMap3" style="color:var(--plum);border-color:var(--plum)">LEVEL MAP</button><button class="ghost" id="bCvx3" style="color:var(--plum);border-color:var(--plum)">OPEN MY CV</button></div></div>
+  <div class="ov" id="cvx" role="dialog" aria-label="Toqa's CV, game edition">
+    <div class="top"><h2 class="big">TOQA_CV.SAV</h2><button id="cvxBack">BACK</button></div>
+    <p id="cvxSub">THE CV, BUT YOU HAVE TO UNLOCK IT. CLICK A CARD TO OPEN IT. LEGENDARY = GOLD, EPIC = PINK.</p>
+    <div id="cvxBar"><span>CV DISCOVERED</span><i><b id="cvxFill"></b></i><span id="cvxN">0/0</span></div>
+    <p id="cvxDone">★ 100% CV COMPLETION. YOU KNOW ME NOW. ACCEPT ME? 😏</p>
+    <div id="cvxTabs" role="tablist"></div>
+    <div id="cvxGrid"></div>
+  </div>
   <div class="ov" id="prof">
     <div class="row" style="justify-content:space-between;align-items:center"><h2 class="big" style="font-size:8cqh">PLAYER PROFILE</h2><button id="bBack">BACK</button></div>
     <div class="pgrid">
@@ -130,7 +161,7 @@ body.touch #pad{display:flex}
         <li>Hobbies: all of them</li><li>Home: Cairo, Egypt</li><li>Uni: Ain Shams University, Faculty of Engineering</li><li>Major: Computer + AI</li></ul>
         <h3 style="margin-top:2cqh">SKILLS</h3><ul><li>Filming, video editing, music, painting</li><li>Facilitating sessions</li><li>Building an AI study agent</li></ul></div>
       <div><h3>ACHIEVEMENTS</h3><ul>
-        <li>A+ student my whole life</li><li>Hackathon wins</li><li>Joined every club I could</li><li>Teaching physics, coaching tennis</li><li>Art workshops at 57357 Children's Cancer Hospital</li><li>Founded Make Your School Beautiful</li><li>Erasmus+ in Romania</li><li>Hosting culture nights at IRIS Egypt</li><li>Software club in Egypt</li></ul>
+        <li>A+ student my whole life</li><li>Hackathon wins (NASA Space Apps: Most Impactful Team)</li><li>4th in Egypt, ODC competition</li><li>Joined every club I could</li><li>Teaching physics, coaching tennis</li><li>Art workshops at 57357 Children's Cancer Hospital</li><li>Founded Make Your School Beautiful</li><li>Erasmus+ in Romania</li><li>Hosting culture nights at IRIS Egypt</li><li>Software club in Egypt</li></ul>
         <h3 style="margin-top:2cqh">IN THIS GAME</h3><p id="gameAch" style="margin:0"></p></div>
     </div></div>
   <div id="dlg"><img id="dimg" alt=""><div class="pf" id="dpf" style="display:none">?</div><div><span id="dname">TOQA</span><p id="dtext"></p></div><span id="dnext">▼</span></div>
@@ -350,6 +381,67 @@ document.querySelectorAll('#gopts button').forEach(b=>b.onclick=()=>{const a=+b.
   if(a===1){SFX.win();confetti();setTimeout(()=>show('after'),700);return;}
   SFX.hurt();$('gmsg').textContent=WRONG[a===0?0:1];b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');});
 $('bAfter').onclick=()=>{beep(523,.1);show('cvskip');};
+
+/* ---------- CV, game edition ---------- */
+const CVT=[['TROPHIES','🏆'],['QUESTS','🗡️'],['JOBS','💼'],['WORLD MAP','🗺️'],['SKILL TREE','🌳'],['GUILDS','🛡️']];
+const CVD=[
+['TROPHIES','L','🚀','MOST IMPACTFUL TEAM','NASA Space Apps Hackathon 2023','Beat 300+ teams. Prize: EGP 25,000. Project: Aqua Guards.','Oct 2023'],
+['TROPHIES','E','🏅','4TH IN EGYPT','ODC competition','Top 4 in the whole country.',''],
+['TROPHIES','E','🔬','INTEL ISEF ×2','Presented Aqua Guards twice','Not once. Twice.',''],
+['TROPHIES','E','🌍','2ND BEST PRESENTATION','X-Culture Academy','Out of 1,000 international teams. 5 students, 4 nations, one business report for a Finnish school.',''],
+['TROPHIES','R','🎥','BEST MEDIA MEMBER','EBIS MUN','Filming and media projects.','Jan 2023'],
+['TROPHIES','R','🎙️','BEST PODCAST AWARD','School journalism & podcasting','Yes, I also talk for fun.',''],
+['TROPHIES','R','🌌','BEHIND THE UNIVERSE','Science video competition','Advanced with videos I shot and edited myself.',''],
+['TROPHIES','R','🎤','EVENTS HOST','Faculty of Engineering, Ain Shams','Nominated for stage presence and public speaking.','Sep 2025'],
+['QUESTS','L','🌊','AQUA GUARDS','Environmental awareness app','Marine life sustainability. Won at NASA Space Apps, presented at Intel ISEF.','2023','https://drive.google.com/drive/folders/1wP5NL-kOzZEsm6CEJLB5GX4RU4i9BfIv'],
+['QUESTS','L','🎨','MAKE YOUR SCHOOL BEAUTIFUL','Founder','Murals, Arabic calligraphy and plants in a public school. Raised 6,000+ EGP from student micro-donations, ran a weekly art club, donated the surplus.','2024 – now','https://drive.google.com/file/d/1QoGqk2zHhnOHmqPqriJVMZUWD4uB0L5C/view?usp=sharing'],
+['QUESTS','E','🧬','DNA SEGMENT MANAGER','Radix tree in C++ / Qt','Team of 5. My part: the Delete function and the whole GUI.','Dec 2025 – Jan 2026'],
+['QUESTS','R','📚','LEARNING MANAGEMENT SYSTEM','OOP project','Logins, courses and an interactive GUI.','Jan 2024','https://github.com/Abdelrahman125/LMS_Project'],
+['QUESTS','R','🏦','SIS + BANK WEBSITE','Web project','A student information system and an online bank.','Apr – May 2024'],
+['QUESTS','E','🤖','AI STUDY AGENT','Main quest, in progress','For students across Egypt, then the world.','now'],
+['JOBS','E','🌐','PROJECT FACILITATOR','IRIS Egypt','Cross-cultural youth programs and culture nights for international students.','Mar 2026 – now'],
+['JOBS','E','⚛️','PHYSICS TEACHER','Omar Raeia Secondary School','Making physics make sense.','Sep 2025 – now'],
+['JOBS','R','💾','IT INTERN','Agricultural Bank of Egypt','Learned Oracle APEX and built a project on it.','Sep 2026'],
+['JOBS','R','🎾','TENNIS COACH','Side quest','Coaching tennis.',''],
+['WORLD MAP','L','🇷🇴','ROMANIA','Youth Summer Fest, European Solidarity Corps','30 days in Timișoara and Lugoj. One of 200 volunteers from Europe, Africa and Asia.','Jul – Aug 2026'],
+['WORLD MAP','E','🇿🇦','SOUTH AFRICA','Global Scholars Program','African Leadership Academy, Johannesburg.','Jul – Aug 2024'],
+['WORLD MAP','E','🌱','SHARM EL-SHEIKH','COP27, Green Zone','Volunteer event coordinator and host.','Nov 2022'],
+['WORLD MAP','R','⛰️','ST. CATHERINE','"On Freedom" program, Nour','A summer in the mountains of Sinai.','Jul – Aug 2023'],
+['WORLD MAP','E','💜','57357 HOSPITAL','Art workshop facilitator','Painting with kids at the Children\'s Cancer Hospital.','Dec 2022 – now'],
+['WORLD MAP','R','🌍','LCOY CLIMATE','Local Conference of Youth','American University in Cairo.','2023'],
+['SKILL TREE','E','🐍','PYTHON + AI','STP Academy','Python and machine learning basics.','Dec 2024 – Jan 2025'],
+['SKILL TREE','E','⚙️','C++ (QT)','Projects','Data structures and GUIs.',''],
+['SKILL TREE','R','📐','UI/UX','ITI','Final project: a gym app.','Jun 2026'],
+['SKILL TREE','R','🔌','EMBEDDED SYSTEMS','Edges','Certified training.','Jun – Aug 2024'],
+['SKILL TREE','R','🗄️','ORACLE APEX','Agricultural Bank internship','',''],
+['SKILL TREE','L','🗣️','LANGUAGE PACKS','','LANG',''],
+['GUILDS','E','🏎️','RACING TEAM','Ain Shams University','','2024 – now'],
+['GUILDS','R','✨','EUPHORIA CLUB','Ain Shams University','','2024 – now'],
+['GUILDS','R','🧠','NEUROAI CLUB','Ain Shams University','',''],
+['GUILDS','R','➗','MATH CLUB','Founder & tutor','',''],
+['GUILDS','R','⛺','SCOUT LEADER','Cairo','',''],
+['GUILDS','E','🇺🇸','MERGE','MENA-USA Empowering Resilient Exchange','A first taste of US exchange.','2023'],
+['GUILDS','R','🕊️','WOMEN2WOMEN','Empower Peace','International leadership program.',''],
+['GUILDS','R','🏗️','NATION BUILDERS','Finalist','',''],
+['GUILDS','R','💻','GIRLS WHO CODE','','','2022']];
+const RN={L:'LEGENDARY',E:'EPIC',R:'RARE'};
+let cvTab=0,cvBack='title';save.cv=save.cv||{};
+function langHTML(){return [['ARABIC','NATIVE',100],['ENGLISH','C2 · IELTS 8',92],['SPANISH','A2',35],['GERMAN','A1',18]].map(([n,l,v])=>`<div class="lang"><span>${n} <span class="dt">${l}</span></span><i><b style="width:${v}%"></b></i></div>`).join('');}
+function cvCard(d,i){const[,r,ic,t,sub,txt,dt,url]=d,o=save.cv[i];
+  if(!o)return `<div role="button" tabindex="0" class="cvc ${r}" data-i="${i}" aria-label="Locked ${RN[r]} card. Open it"><span class="rr">${RN[r]}</span><span class="lock">?</span></div>`;
+  return `<div class="cvc ${r} open" data-i="${i}" tabindex="-1"><span class="rr">${RN[r]} ${ic}</span><b>${t}</b>${sub?`<p class="fun">${sub}</p>`:''}${txt==='LANG'?langHTML():txt?`<p>${txt}</p>`:''}${dt?`<p class="dt">${dt}</p>`:''}${url?`<a href="${url}" target="_blank" rel="noopener">OPEN LINK ↗</a>`:''}</div>`;}
+function cvDraw(){const tab=CVT[cvTab][0];
+  $('cvxTabs').innerHTML=CVT.map(([n,ic],i)=>{const all=CVD.filter(d=>d[0]===n).length,op=CVD.filter((d,j)=>d[0]===n&&save.cv[j]).length;return `<button role="tab" aria-selected="${i===cvTab}" data-t="${i}">${ic} ${n} ${op}/${all}</button>`;}).join('');
+  $('cvxTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{cvTab=+b.dataset.t;beep(660,.05);cvDraw();});
+  $('cvxGrid').innerHTML=CVD.map((d,i)=>d[0]===tab?cvCard(d,i):'').join('');
+  $('cvxGrid').querySelectorAll('.cvc').forEach(b=>b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();b.click();}});
+  $('cvxGrid').querySelectorAll('.cvc').forEach(b=>b.onclick=e=>{if(e.target.tagName==='A')return;const i=+b.dataset.i;if(save.cv[i])return;save.cv[i]=1;persist();
+    CVD[i][1]==='L'?SFX.win():SFX.item();const had=Object.keys(save.cv).length;cvDraw();const nb=$('cvxGrid').querySelector(`[data-i="${i}"]`);if(nb){nb.classList.add('pop');nb.focus();}
+    if(had===CVD.length){confetti();}});
+  const n=Object.keys(save.cv).length;$('cvxN').textContent=`${n}/${CVD.length}`;$('cvxFill').style.width=(n/CVD.length*100)+'%';$('cvxDone').style.display=n===CVD.length?'block':'none';}
+function openCV(from){cvBack=from;state='cvx';show('cvx');cvDraw();}
+$('cvxBack').onclick=()=>{if(cvBack==='map')goMap();else{state=cvBack;show(cvBack);}};
+$('bCvx0').onclick=()=>openCV('cvskip');$('bCvx1').onclick=()=>openCV('title');$('bCvx2').onclick=()=>openCV('map');$('bCvx3').onclick=()=>openCV('end');
 $('bCv').onclick=()=>{beep(523,.1);state='title';show('title');};
 document.querySelectorAll('#accept .yes').forEach(b=>b.onclick=()=>{SFX.win();confetti();$('ayes').style.display='none';$('agood').style.display='block';
   setTimeout(()=>{state='end';show('end');},2600);});
