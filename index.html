@@ -217,7 +217,7 @@ body.touch #pad{display:flex}
     <div class="top"><h2 class="big">TOQA_CV.SAV</h2><button id="cvxBack">BACK</button></div>
     <p id="cvxSub">THE CV, BUT YOU HAVE TO UNLOCK IT. CLICK A CARD TO OPEN IT. LEGENDARY = GOLD, EPIC = PINK.</p>
     <div id="cvxBar"><span>CV DISCOVERED</span><i><b id="cvxFill"></b></i><span id="cvxN">0/0</span></div>
-    <p id="cvxDone">★ 100% CV COMPLETION. YOU KNOW ME NOW. ACCEPT ME? 😏</p>
+    <p id="cvxDone">★ 100% CV COMPLETION. YOU KNOW ME NOW. 😎</p>
     <div id="cvxTabs" role="tablist"></div>
     <div id="cvxGrid"></div>
   </div>
@@ -521,7 +521,7 @@ const BTS=[
 {t:'RARE ITEM FOUND',p:"I bought a new board for it, from a very, very old shop that sells vintage things. Nobody sells parts for a 2009 phone anymore.",rx:-6,ry:180,c:'open'},
 {t:'FIXED IT MYSELF',p:"I put it back together myself… and it turned on. (The rubber band is part of the engineering.)",rx:-6,ry:-12,c:'boot'},
 {t:'THE TRANSFER',p:"Then I sent the videos from the phone to my laptop over Bluetooth, one by one.",vid:'vid/bts_bluetooth.mp4',poster:'vid/bts_bluetooth_poster.jpg'},
-{t:'3 SECONDS',p:"All of that… for about 3 seconds of tiny me in the video. So yes. You have to accept me now. 😏",rx:-8,ry:-20,c:'on',fx:'win'}];
+{t:'3 SECONDS',p:"All of that… for about 3 seconds of tiny me in the video. Worth it.",rx:-8,ry:-20,c:'on',fx:'win'}];
 let bi=0,btsBack='cvskip';
 function btsDraw(){const b=BTS[bi],ph=$('ph3'),st=$('btsStage'),v=$('btsV');
   $('btsT').textContent=b.t;$('btsP').textContent=b.p;$('btsStep').textContent=`BEHIND THE SCENES · ${bi+1}/${BTS.length}`;
