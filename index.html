@@ -169,7 +169,41 @@ body.touch #pad{display:flex}
 #btsP{font-size:3cqh;line-height:1.7;margin:0;min-height:20cqh}
 #btsDots{display:flex;gap:1cqw}#btsDots i{width:1.6cqh;height:1.6cqh;background:#3b3366;border:.3cqh solid var(--lavd)}#btsDots i.on{background:var(--y);border-color:var(--y)}
 #btsBtns{display:flex;gap:1.6cqw;flex-wrap:wrap}
-@media (prefers-reduced-motion:reduce){.ph3wrap{animation:none}.ph3{transition:none}#dnext{animation:none}.cf{display:none}.cvc.pop{animation:none}}
+
+#cook{background:linear-gradient(#f4ead8,#e9d9bd);color:var(--plum);display:none;padding:2.4cqh 2.6cqw;gap:1.4cqh;align-items:stretch;justify-content:flex-start}
+#cook.on{display:flex}
+#cookTop{display:flex;justify-content:space-between;align-items:center;font-size:2.4cqh}
+#cookTop .big{font-size:6.4cqh;-webkit-text-stroke:.4cqh var(--plum)}
+#cookStars{font-size:3.4cqh;letter-spacing:.3em;color:var(--g)}
+#cookTime{font-size:2.6cqh;color:var(--r);min-width:12cqh;text-align:right}
+#cookMain{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,27cqw) minmax(0,1fr) minmax(0,34cqw);gap:2cqw;align-items:center}
+#ticket{background:var(--c);border:.5cqh solid var(--plum);box-shadow:.8cqh .8cqh 0 rgba(34,29,56,.25);padding:2cqh 1.4cqw;font-size:1.9cqh;line-height:1.8;transform:rotate(-1.5deg);text-align:left}
+#ticket h3{margin:0 0 .6cqh;font-size:2.3cqh;color:var(--r)}#ticket .nm{font-family:Pricedown,'Press Start 2P';font-size:4.2cqh;color:var(--plum);margin:0 0 1cqh;line-height:1}
+#ticket ul{list-style:none;margin:0;padding:0}#ticket li.ok{text-decoration:line-through;opacity:.55}#ticket li.ok::before{content:'✓ ';color:#3c9a4a}
+#ticket .tip{font-size:1.6cqh;color:#7a6a8a;margin:1cqh 0 0}
+#bowlBox{position:relative;height:100%;display:grid;place-items:center}
+#bowl{position:relative;width:min(100%,58cqh);aspect-ratio:1/.78}
+#bowl .rim{position:absolute;left:0;right:0;top:12%;height:30%;border-radius:50%;background:#7fb7c9;border:.6cqh solid var(--plum)}
+#bowl .fill{position:absolute;left:4%;right:4%;top:16%;height:23%;border-radius:50%;background:#6a8f9c;transition:background .3s}
+#bowl.yog .fill{background:#fffdf6;box-shadow:inset 0 -1cqh 0 #efe6d2}
+#bowl .body{position:absolute;left:0;right:0;top:27%;bottom:0;background:#7fb7c9;border:.6cqh solid var(--plum);border-top:none;border-radius:0 0 50% 50%/0 0 90% 90%;clip-path:inset(0 0 0 0)}
+#bowl .body::after{content:'';position:absolute;left:10%;top:10%;width:20%;height:30%;border-radius:50%;background:rgba(255,255,255,.35)}
+#tops{position:absolute;left:6%;right:6%;top:14%;height:27%;pointer-events:none}
+#tops i{position:absolute;font-style:normal;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;font-size:4.6cqh;line-height:1;transform:translate(-50%,-50%);animation:drop .35s ease-out}
+#tops b{position:absolute;border-radius:.5cqh;transform:translate(-50%,-50%);animation:drop .35s ease-out}
+#tops svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@keyframes drop{from{transform:translate(-50%,-260%);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}
+#cookMsg{position:absolute;top:2cqh;left:0;right:0;text-align:center;font-size:2.6cqh;color:var(--r);min-height:3cqh;margin:0}
+#shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2cqh .8cqw;align-content:center}
+.ing{background:var(--c);color:var(--plum);border:.45cqh solid var(--plum);box-shadow:0 .6cqh 0 #c9b38f;padding:1cqh .4cqw;min-height:0;font-size:1.45cqh;line-height:1.4;display:flex;flex-direction:column;align-items:center;gap:.6cqh;touch-action:none}
+.ing span{font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;font-size:4.8cqh;line-height:1}
+.ing.used{opacity:.4}
+#cookServe:disabled{opacity:.4;cursor:default}
+#cookBtns{display:flex;gap:1.4cqw;justify-content:center}
+#ghost{position:absolute;z-index:20;pointer-events:none;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;font-size:7cqh;transform:translate(-50%,-50%);display:none}
+#served{position:absolute;inset:0;background:rgba(34,29,56,.86);color:var(--c);display:none;flex-direction:column;align-items:center;justify-content:center;gap:2cqh;z-index:15}
+#served.on{display:flex}#served .big{font-size:10cqh}#servedS{font-size:5cqh;color:var(--y);letter-spacing:.3em}
+@media (prefers-reduced-motion:reduce){#tops i,#tops b{animation:none}.ph3wrap{animation:none}.ph3{transition:none}#dnext{animation:none}.cf{display:none}.cvc.pop{animation:none}}
 </style></head><body>
 <div id="wrap">
   <canvas id="cv" width="480" height="270"></canvas>
@@ -220,6 +254,17 @@ body.touch #pad{display:flex}
     <p id="cvxDone">★ 100% CV COMPLETION. YOU KNOW ME NOW. 😎</p>
     <div id="cvxTabs" role="tablist"></div>
     <div id="cvxGrid"></div>
+  </div>
+  <div class="ov" id="cook" role="dialog" aria-label="Toqa's kitchen: yogurt bowl cooking game">
+    <div id="cookTop"><h2 class="big">TOQA'S RECIPES</h2><span id="cookN">ORDER 1/3</span><span id="cookStars" aria-label="stars"></span><span id="cookTime"></span></div>
+    <div id="cookMain">
+      <div id="ticket"><h3>ORDER UP</h3><p class="nm" id="tName"></p><ul id="tList"></ul><p class="tip" id="tTip">Yogurt goes in first. Tap or drag the toppings into the bowl.</p></div>
+      <div id="bowlBox"><p id="cookMsg" aria-live="polite"></p><div id="bowl"><div class="body"></div><div class="rim"></div><div class="fill"></div><div id="tops"></div></div></div>
+      <div id="shelf"></div>
+    </div>
+    <div id="cookBtns"><button class="ghost" id="cookReset" style="color:var(--plum);border-color:var(--plum)">EMPTY BOWL</button><button id="cookServe" disabled>SERVE ▶</button></div>
+    <div id="served"><h2 class="big">ORDER UP!</h2><p id="servedS"></p><p class="mid" id="servedT"></p><button id="servedNext">NEXT ORDER ▶</button></div>
+    <div id="ghost"></div>
   </div>
   <div class="ov" id="prof">
     <div class="row" style="justify-content:space-between;align-items:center"><h2 class="big" style="font-size:8cqh">PLAYER PROFILE</h2><button id="bBack">BACK</button></div>
@@ -317,7 +362,7 @@ const LV=[
  goal:126,goalName:'USA GATE',need:['key',2,'The gate is locked. Find both keys: deep learning and real experience.'],col:{key:'KEYS'},
  end:[[T,'Gate open. ✈️']],
  mem:[['club','Software club'],['iris','IRIS Egypt'],['v_class','Teaching']]},
-{n:'SIDE QUEST',goalTxt:'Gather ingredients for a yogurt bowl',theme:'kitchen',len:92,
+{n:'SIDE QUEST',goalTxt:'Make 3 yogurt bowls',theme:'kitchen',len:92,cook:true,
  gaps:[[24,3],[60,3]],plats:[[14,11,3],[32,11,4],[37,8,3],[50,11,3],[66,11,3],[70,8,3]],
  items:[['ing:YOGURT',16,10],['ing:GRANOLA',38,7],['ing:FRUIT',52,10],['ing:HONEY',71,7]],arcs:[[23,5],[59,5],[42,5]],
  enemies:[29,45,64,78],cps:[48],
@@ -424,7 +469,7 @@ function goMap(){state='map';ovState=null;show('map');
   $('nodes').querySelectorAll('.node').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===5)bonus();else startLevel(i);});
   const f=$('nodes').querySelector('.node:not([disabled]):not(.done)')||$('nodes').querySelector('.node');if(f)f.focus();}
 function startLevel(i){load(i);state='card';show('card');$('cardN').textContent='CHAPTER '+(i+1);$('cardT').textContent=L.n;$('cardG').textContent=L.goalTxt.toUpperCase();
-  setTimeout(()=>{if(L.cls&&!doubleJump)classSelect();else{hideAll();state='play';}},1900);}
+  setTimeout(()=>{if(L.cook)cookStart();else if(L.cls&&!doubleJump)classSelect();else{hideAll();state='play';}},1900);}
 function classSelect(){state='cls';show('cls');let picks=0;
   $('cards').innerHTML=CLASSES.map(([n],i)=>`<button class="ccard" data-i="${i}"><canvas width="24" height="24" id="ci${i}"></canvas>${n}</button>`).join('');
   CLASSES.forEach(([n,ic],i)=>drawIcon($('ci'+i),ic));$('bAll').style.display='none';$('clsMsg').textContent='Pick one…';
@@ -540,6 +585,53 @@ function closeBTS(){$('btsV').pause();if(btsBack==='cvskip'){show('cvskip');}els
 $('btsNext').onclick=()=>{beep(660,.05);if(bi<BTS.length-1){bi++;btsDraw();}else closeBTS();};
 $('btsPrev').onclick=()=>{if(bi>0){bi--;btsDraw();}};
 $('btsSkip').onclick=closeBTS;
+
+/* ---------- chapter 5: cooking game ---------- */
+const ING={yogurt:['🥛','GREEK YOGURT'],granola:['🌾','GRANOLA'],straw:['🍓','STRAWBERRIES'],blue:['🫐','BLUEBERRIES'],banana:['🍌','BANANA'],honey:['🍯','HONEY'],pb:['🥜','PEANUT BUTTER'],choc:['🍫','DARK CHOCOLATE'],mango:['🥭','MANGO'],kiwi:['🥝','KIWI'],pine:['🍍','PINEAPPLE'],coco:['🥥','COCONUT'],chia:['⚫','CHIA SEEDS'],almond:['🌰','ALMONDS'],cherry:['🍒','CHERRIES']};
+const SHELF=['yogurt','granola','straw','blue','banana','honey','pb','choc','mango','kiwi','pine','coco','chia','almond','cherry'];
+const RECIPES=[
+ {n:'BERRY PARFAIT',i:['yogurt','granola','straw','blue','honey'],tip:'Yogurt goes in first. Tap or drag the toppings into the bowl.'},
+ {n:'PB BANANA',i:['yogurt','banana','pb','granola','choc'],tip:'My after-gym bowl. Wrong topping costs a star.'},
+ {n:'TROPICAL',i:['yogurt','mango','kiwi','pine','coco','chia','honey'],tip:'Summer bowl. 35 seconds, go.',time:35}];
+let ck=null;
+function cookStart(){ck={r:0,stars:0};state='cook';show('cook');cookOrder();}
+function cookOrder(){const R=RECIPES[ck.r];ck.in=[];ck.miss=0;ck.t=R.time||0;clearInterval(ck.iv);
+  $('cookN').textContent=`ORDER ${ck.r+1}/${RECIPES.length}`;$('tName').textContent=R.n;$('tTip').textContent=R.tip;$('cookMsg').textContent='';
+  $('bowl').classList.remove('yog');$('tops').innerHTML='';$('served').classList.remove('on');$('cookServe').disabled=true;
+  $('cookStars').textContent='★'.repeat(ck.stars)||'';drawTicket();drawShelf();
+  $('cookTime').textContent=ck.t?ck.t+'s':'';
+  if(ck.t)ck.iv=setInterval(()=>{if(state!=='cook')return;ck.t--;$('cookTime').textContent=ck.t+'s';if(ck.t<=5)beep(880,.05);if(ck.t<=0){clearInterval(ck.iv);SFX.hurt();say_('TOO SLOW! THE ICE MELTED. AGAIN.');setTimeout(cookOrder,1400);}},1000);}
+function drawTicket(){const R=RECIPES[ck.r];$('tList').innerHTML=R.i.map(k=>`<li class="${ck.in.includes(k)?'ok':''}">${ING[k][1]}</li>`).join('');}
+function drawShelf(){const R=RECIPES[ck.r];
+  $('shelf').innerHTML=SHELF.map(k=>`<button class="ing${ck.in.includes(k)?' used':''}" data-k="${k}" aria-label="Add ${ING[k][1].toLowerCase()}"><span>${ING[k][0]}</span>${ING[k][1]}</button>`).join('');
+  $('shelf').querySelectorAll('.ing').forEach(b=>{b.onpointerdown=e=>dragStart(e,b.dataset.k);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();addIng(b.dataset.k);}};});}
+function say_(m){$('cookMsg').textContent=m;}
+function addIng(k){const R=RECIPES[ck.r];if(state!=='cook')return;
+  if(ck.in.includes(k)){say_('ALREADY IN THE BOWL');return;}
+  if(k!=='yogurt'&&!ck.in.includes('yogurt')){say_('YOGURT FIRST 🥛');beep(220,.1);return;}
+  if(!R.i.includes(k)){ck.miss++;say_(`NO ${ING[k][1]} IN THIS ONE`);SFX.hurt();const b=$('bowl');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return;}
+  ck.in.push(k);SFX.item();say_('');topping(k);drawTicket();drawShelf();
+  if(R.i.every(x=>ck.in.includes(x))){$('cookServe').disabled=false;say_('READY! HIT SERVE');$('cookServe').focus();}}
+function topping(k){const T=$('tops'),r=Math.random;
+  if(k==='yogurt'){$('bowl').classList.add('yog');return;}
+  if(k==='honey'||k==='pb'){const c=k==='honey'?'#e7a52c':'#a8743c';let d='M8 45';for(let i=1;i<9;i++)d+=` Q${8+i*10-5} ${i%2?20:70} ${8+i*10} 45`;
+    T.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${d}" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/></svg>`);return;}
+  const pos=()=>{const a=r()*Math.PI*2,rr=Math.sqrt(r())*.42;return[50+Math.cos(a)*rr*100,50+Math.sin(a)*rr*90];};
+  if(k==='granola'||k==='chia'||k==='coco'){const n=k==='chia'?28:16;for(let i=0;i<n;i++){const[x,y]=pos(),sz=k==='chia'?.7:k==='coco'?1.6:1.4;
+    T.insertAdjacentHTML('beforeend',`<b style="left:${x}%;top:${y}%;width:${sz*(k==='coco'?1.8:1)}cqh;height:${sz}cqh;background:${k==='chia'?'#222':k==='coco'?'#fffaf0':['#b8803c','#d19a4e','#8f5f2a'][i%3]};${k==='coco'?'border:.2cqh solid #d9cdb4;':''}animation-delay:${i*.02}s"></b>`);}return;}
+  for(let i=0;i<5;i++){const[x,y]=pos();T.insertAdjacentHTML('beforeend',`<i style="left:${x}%;top:${y}%;animation-delay:${i*.05}s">${ING[k][0]}</i>`);}}
+let drg=null;
+function dragStart(e,k){e.preventDefault();const w=$('wrap').getBoundingClientRect();drg={k,x:e.clientX,y:e.clientY,moved:false};const g=$('ghost');g.textContent=ING[k][0];
+  const mv=ev=>{if(Math.hypot(ev.clientX-drg.x,ev.clientY-drg.y)>6)drg.moved=true;if(drg.moved){g.style.display='block';g.style.left=(ev.clientX-w.left)+'px';g.style.top=(ev.clientY-w.top)+'px';}};
+  const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);g.style.display='none';const b=$('bowl').getBoundingClientRect();
+    if(!drg.moved||(ev.clientX>b.left&&ev.clientX<b.right&&ev.clientY>b.top-40&&ev.clientY<b.bottom))addIng(drg.k);drg=null;};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);}
+$('cookReset').onclick=()=>{ck.in=[];$('bowl').classList.remove('yog');$('tops').innerHTML='';$('cookServe').disabled=true;say_('');drawTicket();drawShelf();};
+$('cookServe').onclick=()=>{clearInterval(ck.iv);const st=Math.max(1,3-ck.miss);ck.stars+=st;SFX.win();confetti();
+  $('servedS').textContent='★'.repeat(st)+'☆'.repeat(3-st);$('servedT').textContent=RECIPES[ck.r].n+(ck.miss?` · ${ck.miss} MISTAKE${ck.miss>1?'S':''}`:' · PERFECT');
+  $('servedNext').textContent=ck.r<RECIPES.length-1?'NEXT ORDER ▶':'FINISH ▶';$('served').classList.add('on');$('servedNext').focus();};
+$('servedNext').onclick=()=>{ck.r++;if(ck.r<RECIPES.length)cookOrder();else cookDone();};
+function cookDone(){$('served').classList.remove('on');got={star:[ck.stars,RECIPES.length*3]};L.col={star:'STARS'};hideAll();state='dialog';ovState=null;say(L.end,()=>passed());}
 $('bCv').onclick=()=>{beep(523,.1);state='title';show('title');};
 document.querySelectorAll('#accept .yes').forEach(b=>b.onclick=()=>{SFX.win();confetti();$('ayes').style.display='none';$('agood').style.display='block';
   setTimeout(()=>{state='end';show('end');},2600);});
