@@ -121,7 +121,52 @@ body.touch #pad{display:flex}
 .cvc.pop{animation:pp .35s}@keyframes pp{40%{transform:scale(1.06)}}
 .lang{display:grid;grid-template-columns:18cqh minmax(0,1fr);gap:1cqw;align-items:center;margin:.4cqh 0}.lang i{display:block;height:1.8cqh;background:#3b3366;border:.3cqh solid #000}.lang i b{display:block;height:100%;background:var(--y)}
 #cvxDone{display:none;font-size:2.4cqh;color:var(--y);margin:0}
-@media (prefers-reduced-motion:reduce){#dnext{animation:none}.cf{display:none}.cvc.pop{animation:none}}
+
+#bts{background:radial-gradient(circle at 30% 45%,#3b3366,var(--plum) 70%);flex-direction:row;gap:4cqw;padding:4cqh 5cqw}
+#btsStage{flex:0 0 44cqw;height:84cqh;display:grid;place-items:center;perspective:120cqh;position:relative}
+#btsVid{display:none;height:78cqh;aspect-ratio:9/16;background:#000;border:1cqh solid var(--c);box-shadow:0 1.4cqh 0 rgba(0,0,0,.4);transform:rotate(-2deg)}
+#btsVid video{width:100%;height:100%;object-fit:cover;display:block}
+#btsStage.vid #btsVid{display:block}#btsStage.vid .ph3{display:none}
+.ph3{--rx:-8deg;--ry:-25deg;--w:24cqh;--h:46cqh;--d:4cqh;width:var(--w);height:var(--h);position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform 1.1s cubic-bezier(.3,1.4,.5,1)}
+.ph3wrap{transform-style:preserve-3d;scale:1.45;animation:flt 3.2s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-1.6cqh) rotateZ(1.5deg)}}
+.ph3 .f{position:absolute;left:0;top:0;width:var(--w);height:var(--h);border-radius:2.4cqh;backface-visibility:hidden}
+.ph3 .fr{transform:translateZ(calc(var(--d)/2));background:linear-gradient(160deg,#a8865c,#6e5236 60%,#8a6a46);box-shadow:inset 0 0 0 .5cqh #c9a87a}
+.ph3 .bk{transform:rotateY(180deg) translateZ(calc(var(--d)/2));background:linear-gradient(200deg,#d9bf8c,#b8975f 55%,#cfb27c);box-shadow:inset 0 0 0 .5cqh #e8d4a6}
+.ph3 .sd{position:absolute;top:1.2cqh;width:var(--d);height:calc(var(--h) - 2.4cqh);left:calc(50% - var(--d)/2);background:linear-gradient(90deg,#7a5c3a,#c9a87a,#7a5c3a)}
+.ph3 .sl{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}.ph3 .sr{transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
+.ph3 .tb{position:absolute;left:1.2cqh;width:calc(var(--w) - 2.4cqh);height:var(--d);top:calc(50% - var(--d)/2);background:linear-gradient(#7a5c3a,#c9a87a,#7a5c3a)}
+.ph3 .st{transform:rotateX(90deg) translateZ(calc(var(--h)/2))}.ph3 .sb{transform:rotateX(-90deg) translateZ(calc(var(--h)/2))}
+.ph3 .ear{position:absolute;left:35%;width:30%;top:1.6cqh;height:.9cqh;border-radius:1cqh;background:#2a1f14}
+.ph3 .logo{position:absolute;top:3cqh;width:100%;text-align:center;font-family:Arial,sans-serif;font-weight:bold;font-size:1.7cqh;letter-spacing:.2em;color:#eadbc0}
+.ph3 .scr{position:absolute;left:12%;width:76%;top:5.6cqh;height:14cqh;background:#0b0b10;border:.5cqh solid #1d160f;overflow:hidden;display:grid;place-items:center}
+.ph3 .scr img{width:100%;height:100%;object-fit:cover;display:none}
+.ph3 .scr b{display:none;font-family:Arial,sans-serif;color:#fff;font-size:2.4cqh;letter-spacing:.25em}
+.ph3.boot .scr b{display:block;animation:bl2 .5s steps(2) 3}.ph3.on .scr img{display:block}.ph3.on .scr{box-shadow:0 0 3cqh #9fd0ff}
+@keyframes bl2{50%{opacity:.2}}
+.ph3 .crk{position:absolute;inset:0;display:none}.ph3.broken .crk{display:block}
+.ph3 .nav{position:absolute;left:15%;width:70%;top:21.6cqh;height:5cqh;display:flex;justify-content:space-between;align-items:center}
+.ph3 .nav i{width:22%;height:2.2cqh;background:#d8ccb8;border-radius:.5cqh}.ph3 .nav u{width:5cqh;height:5cqh;border:.6cqh solid #d8ccb8;border-radius:1cqh;background:#2a1f14}
+.ph3 .kb{position:absolute;left:9%;width:82%;top:28cqh;bottom:2.4cqh;display:grid;grid-template-columns:repeat(10,1fr);gap:.4cqh}
+.ph3 .kb i{background:#e9dfcf;border-radius:.4cqh;box-shadow:inset 0 -.3cqh 0 #a8977c}
+.ph3 .cam{position:absolute;left:24%;width:52%;top:3.4cqh;height:6cqh;border-radius:1.2cqh;background:linear-gradient(#e9e2d6,#bdb3a3);display:flex;align-items:center;justify-content:space-around;padding:0 1cqh}
+.ph3 .cam i{width:3.4cqh;height:3.4cqh;border-radius:50%;background:radial-gradient(#3d5a7a 30%,#111 60%);border:.4cqh solid #888}.ph3 .cam u{width:3cqh;height:2cqh;background:#f6f6f0;border-radius:.4cqh}
+.ph3 .bklogo{position:absolute;top:22cqh;width:100%;text-align:center;font-family:Arial,sans-serif;font-weight:bold;font-size:1.6cqh;letter-spacing:.2em;color:#8a6c40}
+.ph3 .board{position:absolute;left:14%;width:72%;top:13cqh;height:24cqh;background:#1f6b3a;border:.4cqh solid #0e3d20;border-radius:.6cqh;display:none;background-image:linear-gradient(90deg,transparent 46%,#c9a640 47%,#c9a640 50%,transparent 51%),linear-gradient(transparent 30%,#c9a640 31%,#c9a640 33%,transparent 34%),linear-gradient(transparent 70%,#c9a640 71%,#c9a640 73%,transparent 74%)}
+.ph3 .board i{position:absolute;width:5cqh;height:5cqh;background:#222;left:20%;top:20%}.ph3 .board u{position:absolute;width:3cqh;height:7cqh;background:#555;right:18%;bottom:15%}
+.ph3.open .board{display:block;animation:glw 1s ease-in-out infinite alternate}
+@keyframes glw{to{box-shadow:0 0 3cqh #FBE285}}
+.ph3 .band{position:absolute;left:-.4cqh;right:-.4cqh;top:58%;height:1.3cqh;background:#e9c33a;border-radius:1cqh;opacity:.95}
+.ph3wrap.shake{animation:sh .35s 2}
+#btsQ{position:absolute;inset:0;pointer-events:none;font-size:6cqh;color:var(--y)}
+#btsQ span{position:absolute;animation:qq 1.2s ease-out forwards}@keyframes qq{from{opacity:0;transform:translateY(3cqh) scale(.5)}30%{opacity:1}to{opacity:0;transform:translateY(-6cqh) scale(1.2)}}
+#btsTxt{flex:1;display:flex;flex-direction:column;gap:2.2cqh;align-items:flex-start;text-align:left}
+#btsStep{font-size:2.2cqh;color:var(--lav);margin:0}
+#btsT{font-size:7.4cqh;line-height:1.02;text-align:left}
+#btsP{font-size:3cqh;line-height:1.7;margin:0;min-height:20cqh}
+#btsDots{display:flex;gap:1cqw}#btsDots i{width:1.6cqh;height:1.6cqh;background:#3b3366;border:.3cqh solid var(--lavd)}#btsDots i.on{background:var(--y);border-color:var(--y)}
+#btsBtns{display:flex;gap:1.6cqw;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.ph3wrap{animation:none}.ph3{transition:none}#dnext{animation:none}.cf{display:none}.cvc.pop{animation:none}}
 </style></head><body>
 <div id="wrap">
   <canvas id="cv" width="480" height="270"></canvas>
@@ -129,6 +174,26 @@ body.touch #pad{display:flex}
   <div class="ov on" id="guess"><p class="mid">QUICK QUESTION FIRST…</p><p class="gq">HOW LONG DO YOU THINK<br>THE VIDEO TOOK ME?</p>
     <div id="gopts"><button data-a="0">3 HOURS</button><button data-a="1">FULL 5 DAYS</button><button data-a="2">1 DAY</button></div><p id="gmsg" aria-live="polite"></p></div>
   <div class="ov" id="after"><p class="mid" style="color:var(--plum)">✓ CORRECT. FULL 5 DAYS. FOR ONE VIDEO.</p><h2 class="big">SO… YOU KINDA<br>HAVE TO<br>ACCEPT ME NOW 😏</h2><p class="sm" style="color:var(--plum)">(NO PRESSURE. JUST 5 DAYS OF MY LIFE.)</p><button id="bAfter">CONTINUE ▶</button></div>
+  <div class="ov" id="bts" role="dialog" aria-label="Behind the scenes: the 2009 phone">
+    <div id="btsStage">
+      <div class="ph3wrap"><div class="ph3" id="ph3" role="img" aria-label="3D model of a 2009 Nokia E72 phone">
+        <div class="f fr"><div class="ear"></div><div class="logo">NOKIA</div>
+          <div class="scr"><b>NOKIA</b><img src="img/kid_toycar.jpg" alt=""><svg class="crk" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M60 0 L52 22 L66 30 L48 60 M52 22 L30 18 L10 34 M66 30 L100 26" stroke="#cfd6e0" stroke-width="1.2" fill="none"/></svg></div>
+          <div class="nav"><i></i><u></u><i></i></div><div class="kb"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="band"></div></div>
+        <div class="f bk"><div class="cam"><i></i><u></u></div><div class="board"><i></i><u></u></div><div class="bklogo">NOKIA</div><div class="band"></div></div>
+        <div class="sd sl"></div><div class="sd sr"></div><div class="tb st"></div><div class="tb sb"></div>
+      </div></div>
+      <div id="btsVid"><video id="btsV" playsinline loop controls preload="none"></video></div>
+      <div id="btsQ" aria-hidden="true"></div>
+    </div>
+    <div id="btsTxt">
+      <p id="btsStep">BEHIND THE SCENES · SIDE QUEST</p>
+      <h2 class="big" id="btsT"></h2>
+      <p id="btsP" aria-live="polite"></p>
+      <div id="btsDots"></div>
+      <div id="btsBtns"><button class="ghost" id="btsPrev">◀ BACK</button><button id="btsNext">NEXT ▶</button><button class="ghost" id="btsSkip">SKIP</button></div>
+    </div>
+  </div>
   <div class="ov" id="cvskip"><div class="pdf"><div class="bar"><span>TOQA_CV.PDF</span><span>— ▢ ✕</span></div><div class="body"><div class="ln" style="width:55%"></div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln"></div><div class="ln" style="width:65%"></div><div class="ln" style="width:90%"></div></div><div class="st">SKIPPED</div></div>
     <p class="mid">REMEMBER MY CV? YOU SKIPPED IT IN THE VIDEO.</p><p class="mid" style="color:var(--y)">NOW YOU HAVE TO PLAY IT.</p><div class="row"><button id="bCv">PLAY THE GAME ▶</button><button class="ghost" id="bCvx0">OPEN THE CV (FUN MODE)</button></div></div>
   <div class="ov" id="accept"><p class="mid">ONE LAST QUESTION…</p><h2 class="big">SO… ACCEPT TOQA?</h2><div id="ayes"><button class="yes">YES</button><button class="yes">YES</button></div>
@@ -137,7 +202,7 @@ body.touch #pad{display:flex}
     <div class="tgrid"><img src="img/avg_wave.png" alt="Toqa's pixel avatar waving">
       <div style="display:flex;flex-direction:column;gap:2.4cqh;align-items:center"><h1 class="big">TOQA:<br>THE GAME</h1>
         <p class="mid">STORY MODE</p>
-        <div class="row"><button id="bStart">PRESS START</button><button class="ghost" id="bProf1" style="color:var(--plum);border-color:var(--plum)">PROFILE</button><button class="ghost" id="bCvx1" style="color:var(--plum);border-color:var(--plum)">OPEN MY CV</button></div>
+        <div class="row"><button id="bStart">PRESS START</button><button class="ghost" id="bProf1" style="color:var(--plum);border-color:var(--plum)">PROFILE</button><button class="ghost" id="bCvx1" style="color:var(--plum);border-color:var(--plum)">OPEN MY CV</button><button class="ghost" id="bBts1" style="color:var(--plum);border-color:var(--plum)">BEHIND THE SCENES</button></div>
         <p class="sm" style="color:var(--plum)" id="hint">Arrows or A/D to run · Space to jump · E to talk</p></div></div>
   </div>
   <div class="ov" id="map"><h2 class="big" style="font-size:9cqh">LEVEL MAP</h2><div id="nodes"></div><div class="row"><button class="ghost" id="bProf2">PLAYER PROFILE</button><button class="ghost" id="bCvx2">OPEN MY CV</button><button class="ghost" id="bTitle">TITLE</button></div></div>
@@ -161,7 +226,7 @@ body.touch #pad{display:flex}
         <li>Hobbies: all of them</li><li>Home: Cairo, Egypt</li><li>Uni: Ain Shams University, Faculty of Engineering</li><li>Major: Computer + AI</li></ul>
         <h3 style="margin-top:2cqh">SKILLS</h3><ul><li>Filming, video editing, music, painting</li><li>Facilitating sessions</li><li>Building an AI study agent</li></ul></div>
       <div><h3>ACHIEVEMENTS</h3><ul>
-        <li>A+ student my whole life</li><li>Hackathon wins (NASA Space Apps: Most Impactful Team)</li><li>4th in Egypt, ODC competition</li><li>Joined every club I could</li><li>Teaching physics, coaching tennis</li><li>Art workshops at 57357 Children's Cancer Hospital</li><li>Founded Make Your School Beautiful</li><li>Erasmus+ in Romania</li><li>Hosting culture nights at IRIS Egypt</li><li>Software club in Egypt</li></ul>
+        <li>A+ student my whole life</li><li>Hackathon wins (NASA Space Apps: Most Impactful Team)</li><li>4th in Egypt, Orange Digital Center competition (2026)</li><li>Joined every club I could</li><li>Teaching physics, coaching tennis</li><li>Art workshops at 57357 Children's Cancer Hospital</li><li>Founded Make Your School Beautiful</li><li>Erasmus+ in Romania</li><li>Hosting culture nights at IRIS Egypt</li><li>Software club in Egypt</li></ul>
         <h3 style="margin-top:2cqh">IN THIS GAME</h3><p id="gameAch" style="margin:0"></p></div>
     </div></div>
   <div id="dlg"><img id="dimg" alt=""><div class="pf" id="dpf" style="display:none">?</div><div><span id="dname">TOQA</span><p id="dtext"></p></div><span id="dnext">▼</span></div>
@@ -380,13 +445,13 @@ const WRONG=['3 HOURS?? I WISH 😭 TRY AGAIN','1 DAY? CLOSE… BUT NO. TRY AGAI
 document.querySelectorAll('#gopts button').forEach(b=>b.onclick=()=>{const a=+b.dataset.a;
   if(a===1){SFX.win();confetti();setTimeout(()=>show('after'),700);return;}
   SFX.hurt();$('gmsg').textContent=WRONG[a===0?0:1];b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');});
-$('bAfter').onclick=()=>{beep(523,.1);show('cvskip');};
+$('bAfter').onclick=()=>{beep(523,.1);openBTS('cvskip');};
 
 /* ---------- CV, game edition ---------- */
 const CVT=[['TROPHIES','🏆'],['QUESTS','🗡️'],['JOBS','💼'],['WORLD MAP','🗺️'],['SKILL TREE','🌳'],['GUILDS','🛡️']];
 const CVD=[
 ['TROPHIES','L','🚀','MOST IMPACTFUL TEAM','NASA Space Apps Hackathon 2023','Beat 300+ teams. Prize: EGP 25,000. Project: Aqua Guards.','Oct 2023'],
-['TROPHIES','E','🏅','4TH IN EGYPT','ODC competition','Top 4 in the whole country.',''],
+['TROPHIES','E','🏅','4TH IN EGYPT','Orange Digital Center competition','Algorithms, machine learning and games. Top 4 in the whole country.','Nov 2026'],
 ['TROPHIES','E','🔬','INTEL ISEF ×2','Presented Aqua Guards twice','Not once. Twice.',''],
 ['TROPHIES','E','🌍','2ND BEST PRESENTATION','X-Culture Academy','Out of 1,000 international teams. 5 students, 4 nations, one business report for a Finnish school.',''],
 ['TROPHIES','R','🎥','BEST MEDIA MEMBER','EBIS MUN','Filming and media projects.','Jan 2023'],
@@ -441,7 +506,37 @@ function cvDraw(){const tab=CVT[cvTab][0];
   const n=Object.keys(save.cv).length;$('cvxN').textContent=`${n}/${CVD.length}`;$('cvxFill').style.width=(n/CVD.length*100)+'%';$('cvxDone').style.display=n===CVD.length?'block':'none';}
 function openCV(from){cvBack=from;state='cvx';show('cvx');cvDraw();}
 $('cvxBack').onclick=()=>{if(cvBack==='map')goMap();else{state=cvBack;show(cvBack);}};
+$('bBts1').onclick=()=>openBTS('title');
 $('bCvx0').onclick=()=>openCV('cvskip');$('bCvx1').onclick=()=>openCV('title');$('bCvx2').onclick=()=>openCV('map');$('bCvx3').onclick=()=>openCV('end');
+
+/* ---------- behind the scenes: the 2009 phone ---------- */
+const BTS=[
+{t:'THE 2009 PHONE',p:"In an old drawer of my mom's, I found this: a Nokia E72 from 2009. Most of my childhood memories were stuck inside it.",rx:-8,ry:-25,c:''},
+{t:'PROBLEM',p:"It was broken. It wouldn't work.",rx:-4,ry:0,c:'broken',fx:'shake'},
+{t:'ASKED EVERYONE',p:"I asked a lot of people. Then I went to mobile shops. Nobody could tell me anything.",rx:-6,ry:30,c:'broken',fx:'q'},
+{t:'ENGINEERING MODE: ON',p:"So I stopped asking and searched the problem itself, like an engineer.",rx:-10,ry:200,c:''},
+{t:'RARE ITEM FOUND',p:"I bought a new board for it, from a very, very old shop that sells vintage things. Nobody sells parts for a 2009 phone anymore.",rx:-6,ry:180,c:'open'},
+{t:'FIXED IT MYSELF',p:"I put it back together myself… and it turned on.",rx:-6,ry:-12,c:'boot'},
+{t:'THE REAL ONE',p:"Here it is. Working. (The rubber band is part of the engineering.)",vid:'vid/bts_phone.mp4',poster:'vid/bts_phone_poster.jpg'},
+{t:'THE TRANSFER',p:"Then I sent the videos from the phone to my laptop over Bluetooth, one by one.",vid:'vid/bts_bluetooth.mp4',poster:'vid/bts_bluetooth_poster.jpg'},
+{t:'3 SECONDS',p:"All of that… for about 3 seconds of tiny me in the video. So yes. You have to accept me now. 😏",rx:-8,ry:-20,c:'on',fx:'win'}];
+let bi=0,btsBack='cvskip';
+function btsDraw(){const b=BTS[bi],ph=$('ph3'),st=$('btsStage'),v=$('btsV');
+  $('btsT').textContent=b.t;$('btsP').textContent=b.p;$('btsStep').textContent=`BEHIND THE SCENES · ${bi+1}/${BTS.length}`;
+  $('btsDots').innerHTML=BTS.map((_,i)=>`<i class="${i<=bi?'on':''}"></i>`).join('');
+  $('btsPrev').style.visibility=bi?'visible':'hidden';$('btsNext').textContent=bi===BTS.length-1?(btsBack==='cvskip'?'NOW THE CV ▶':'DONE ▶'):'NEXT ▶';
+  if(b.fx!=='q')$('btsQ').innerHTML='';
+  if(b.vid){st.classList.add('vid');if(v.getAttribute('src')!==b.vid){v.src=b.vid;v.poster=b.poster;}v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});}
+  else{st.classList.remove('vid');v.pause();ph.className='ph3 '+b.c;ph.style.setProperty('--rx',b.rx+'deg');ph.style.setProperty('--ry',b.ry+'deg');
+    if(b.fx==='shake'){const w=ph.parentElement;w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');SFX.hurt();}
+    if(b.fx==='q'){$('btsQ').innerHTML=[[10,20],[70,14],[20,70],[78,62],[48,8]].map(([x,y],i)=>`<span style="left:${x}%;top:${y}%;animation-delay:${i*.18}s">?</span>`).join('');beep(220,.15,'square',.05,.7);}
+    if(b.c==='boot'){SFX.item();setTimeout(()=>{if(BTS[bi]===b)ph.className='ph3 on';},1700);}
+    if(b.fx==='win'){SFX.win();confetti();}}}
+function openBTS(from){btsBack=from;bi=0;state='bts';show('bts');btsDraw();$('btsNext').focus();}
+function closeBTS(){$('btsV').pause();if(btsBack==='cvskip'){show('cvskip');}else{state=btsBack;show(btsBack);}}
+$('btsNext').onclick=()=>{beep(660,.05);if(bi<BTS.length-1){bi++;btsDraw();}else closeBTS();};
+$('btsPrev').onclick=()=>{if(bi>0){bi--;btsDraw();}};
+$('btsSkip').onclick=closeBTS;
 $('bCv').onclick=()=>{beep(523,.1);state='title';show('title');};
 document.querySelectorAll('#accept .yes').forEach(b=>b.onclick=()=>{SFX.win();confetti();$('ayes').style.display='none';$('agood').style.display='block';
   setTimeout(()=>{state='end';show('end');},2600);});
